@@ -1,0 +1,6 @@
+{
+  "name": "Kalėdų Kaimas",
+  "description": "Jaukus 3D kalėdinis kaimelio žaidimas, kuriame vaikštai, rengi savo veikėją, atlieki šventines veiklas ir žaidi su draugais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

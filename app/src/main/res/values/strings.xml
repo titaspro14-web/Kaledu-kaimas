@@ -1,0 +1,198 @@
+<resources>
+    <string name="app_name">Kalėdų Kaimas</string>
+
+    <!-- Auth / Welcome -->
+    <string name="welcome_subtitle">Jaukus 3D žiemos miestelis su draugais</string>
+    <string name="welcome_tagline">Vaikščiok po snieguotą kaimelį, puoškis 3D spintoje, lipdyk senį besmegenį ir švęsk Kalėdas kartu!</string>
+    <string name="sign_in_google">Prisijungti su „Google“</string>
+    <string name="signing_in">Jungiama...</string>
+    <string name="auth_error_generic">Nepavyko prisijungti. Bandyk dar kartą.</string>
+    <string name="auth_error_no_activity">Nepavyko atidaryti prisijungimo lango.</string>
+    <string name="auth_error_missing_client">Trūksta prisijungimo konfigūracijos.</string>
+    <string name="auth_error_unexpected">Netikėtas prisijungimo atsakymas.</string>
+
+    <!-- Loading / Errors -->
+    <string name="loading_village">Ruošiamas Kalėdų kaimas...</string>
+    <string name="retry">Bandyti dar kartą</string>
+    <string name="close">Uždaryti</string>
+    <string name="cancel">Atšaukti</string>
+    <string name="save">Išsaugoti</string>
+    <string name="done">Atlikta</string>
+    <string name="back">Atgal</string>
+
+    <!-- HUD -->
+    <string name="hud_wardrobe">Spinta</string>
+    <string name="hud_friends">Draugai</string>
+    <string name="hud_activities">Veiklos</string>
+    <string name="hud_snowball">Gniūžtė</string>
+    <string name="hud_wave">Mojuoti</string>
+    <string name="hud_solo_village">Mano kaimas</string>
+    <string name="hud_room_prefix">Kaimas: %1$s</string>
+    <string name="hud_gifts_progress">%1$d / 5</string>
+    <string name="cd_stars">Žvaigždutės</string>
+    <string name="cd_day_night">Perjungti dieną ir vakarą</string>
+    <string name="cd_profile">Žaidėjo profilis</string>
+    <string name="cd_zoom">Keisti kameros artumą</string>
+    <string name="cd_joystick">Judėjimo vairasvirtė</string>
+    <string name="cd_welcome_art">Kalėdų kaimelio iliustracija</string>
+    <string name="cd_throw_snowball">Mesti sniego gniūžtę</string>
+    <string name="cd_emote_menu">Šventiniai sveikinimai</string>
+    <string name="cd_copy_code">Kopijuoti kaimo kodą</string>
+
+    <!-- Station Prompts -->
+    <string name="station_tree">Puošti eglutę</string>
+    <string name="station_wardrobe">3D Spinta</string>
+    <string name="station_bakery">Meduolių kepyklėlė</string>
+    <string name="station_snowman">Lipdyti senį</string>
+    <string name="station_snowball">Gniūžčių taikiniai</string>
+    <string name="station_gifts">Dovanų rogės</string>
+    <string name="station_action_open">Atidaryti</string>
+
+    <!-- Wardrobe -->
+    <string name="wardrobe_title">3D Spinta</string>
+    <string name="wardrobe_hint">Brauk aukščiau, kad pasuktum veikėją</string>
+    <string name="wardrobe_random">Atsitiktinis</string>
+    <string name="wardrobe_unlock">Atrakinama: %1$d ★</string>
+    <string name="wardrobe_not_enough_stars">Trūksta žvaigždučių! Atlik kalėdinių veiklų.</string>
+    <string name="wardrobe_unlocked_toast">Atrakinta: %1$s!</string>
+    <string name="wardrobe_saved_toast">Apranga išsaugota!</string>
+    <string name="wardrobe_equipped">Uždėta</string>
+    <string name="wardrobe_free">Laisva</string>
+    <string name="cat_skin">Oda</string>
+    <string name="cat_hair">Plaukai</string>
+    <string name="cat_hat">Kepurė</string>
+    <string name="cat_top">Viršus</string>
+    <string name="cat_bottom">Apačia</string>
+    <string name="cat_scarf">Šalikas</string>
+    <string name="cat_boots">Batai</string>
+    <string name="cat_accessory">Priedai</string>
+    <string name="label_style">Stilius</string>
+    <string name="label_color">Spalva</string>
+
+    <!-- Activities Hub -->
+    <string name="activities_title">Kalėdinės veiklos</string>
+    <string name="activities_go">Eiti ten</string>
+    <string name="activities_play">Žaisti</string>
+    <string name="act_tree_title">Eglutės puošimas</string>
+    <string name="act_tree_desc">Kabink šviečiančius 3D žaisliukus ir uždek auksinę žvaigždę (%1$d/24)</string>
+    <string name="act_snowman_title">Sniego senio lipdymas</string>
+    <string name="act_snowman_desc">Suridenk 3 sniego kamuolius ir parink kepurę su šaliku (%1$d/4)</string>
+    <string name="act_bakery_title">Meduoliai ir kakava</string>
+    <string name="act_bakery_desc">Paruošk šiltus žiemos skanėstus pagal užsakymus</string>
+    <string name="act_snowball_title">Sniego gniūžčių taikiniai</string>
+    <string name="act_snowball_desc">Pataikyk į varpelius ir dovanas prie tvenkinio (rekordas: %1$d)</string>
+    <string name="act_gifts_title">Dovanų paieška kaime</string>
+    <string name="act_gifts_desc">Surask 5 spindinčias 3D dovanas vaikščiodamas po kaimą (%1$d/5)</string>
+
+    <!-- Tree Activity -->
+    <string name="tree_title">Kalėdų eglutė</string>
+    <string name="tree_shared_badge">Bendra su draugais</string>
+    <string name="tree_progress">%1$d / 24 žaisliukai</string>
+    <string name="tree_complete">Eglutė švyti visu gražumu! ★</string>
+    <string name="tree_hang_btn">Pakabinti žaisliuką (+15 ★)</string>
+    <string name="tree_hang_done">Auksinė žvaigždė jau dega!</string>
+    <string name="tree_theme_label">Spalvų tema</string>
+    <string name="theme_classic">Klasikinė</string>
+    <string name="theme_icy">Ledinė</string>
+    <string name="theme_golden">Auksinė</string>
+
+    <!-- Snowman Activity -->
+    <string name="snowman_title">Sniego senis</string>
+    <string name="snowman_stage_0">Suridenk didįjį pagrindą!</string>
+    <string name="snowman_stage_1">Dabar vidurinį kamuolį!</string>
+    <string name="snowman_stage_2">Lipdyk galvą su morka!</string>
+    <string name="snowman_stage_3">Parink kepurę ir šaliką!</string>
+    <string name="snowman_stage_4">Tavo sniego senis puošia kaimą!</string>
+    <string name="snowman_roll_btn">Ridenti sniegą!</string>
+    <string name="snowman_finish_btn">Užbaigti senį (+45 ★)</string>
+    <string name="snowman_rebuild_btn">Lipdyti naują (+25 ★)</string>
+    <string name="snowman_save_style">Atnaujinti stilių</string>
+    <string name="snowman_hat_label">Kepurė</string>
+    <string name="snowman_scarf_label">Šalikas</string>
+
+    <!-- Bakery Activity -->
+    <string name="bakery_title">Meduolių kepyklėlė</string>
+    <string name="bakery_order_label">Užsakymas #%1$d</string>
+    <string name="bakery_time">%1$d s</string>
+    <string name="bakery_score">Uždirbta: %1$d ★</string>
+    <string name="bakery_wrong">Oi, kitas ingredientas! Bandyk vėl.</string>
+    <string name="bakery_start">Pradėti kepti</string>
+    <string name="bakery_play_again">Kepti dar kartą</string>
+    <string name="bakery_finish_title">Puikus darbas!</string>
+    <string name="bakery_finish_desc">Iškepta užsakymų: %1$d • Gavai +%2$d ★</string>
+    <string name="bakery_intro">Paspausk 3 teisingus ingredientus iš eilės, kad paruoštum kalėdinį skanėstą!</string>
+
+    <!-- Snowball Activity -->
+    <string name="snowball_title">Sniego gniūžčių taikiniai</string>
+    <string name="snowball_intro">Greitai spausk ant pasirodančių varpelių, dovanų ir taikinių per 20 sekundžių!</string>
+    <string name="snowball_start">Pradėti žaidimą</string>
+    <string name="snowball_play_again">Žaisti vėl</string>
+    <string name="snowball_combo">Serija x%1$d</string>
+    <string name="snowball_points">Taškai: %1$d</string>
+    <string name="snowball_finish_desc">Surinkai %1$d taškų ir gavai +%2$d ★</string>
+    <string name="snowball_new_record">Naujas rekordas!</string>
+
+    <!-- Gifts Station -->
+    <string name="gifts_title">Dovanų rogės</string>
+    <string name="gifts_status">Šiame raunde rasta: %1$d / 5 dovanų</string>
+    <string name="gifts_desc">Ieškok spindinčių 3D dovanų dėžučių visame kaime — prieik arčiau ir jos atsidarys automatiškai!</string>
+    <string name="gifts_respawn">Išbarstyti naujas 5 dovanas</string>
+    <string name="gifts_collected_toast">Rasta dovana! +%1$d ★</string>
+    <string name="gifts_all_toast">Visos 5 dovanos rastos! Premija +%1$d ★</string>
+
+    <!-- Friends / Multiplayer -->
+    <string name="friends_title">Žaidimas su draugais</string>
+    <string name="friends_current_room">Aktyvus kaimas</string>
+    <string name="friends_code_label">Kvietimo kodas</string>
+    <string name="friends_code_copied">Kodas %1$s nukopijuotas!</string>
+    <string name="friends_share_hint">Padalink šį 6 ženklų kodą draugui — jis atsiras tavo 3D kaime!</string>
+    <string name="friends_create_title">Sukurti bendrą kaimą</string>
+    <string name="friends_room_name_hint">Kaimo pavadinimas (pvz. Sniego slėnis)</string>
+    <string name="friends_create_btn">Sukurti kaimą</string>
+    <string name="friends_join_title">Prisijungti pagal kodą</string>
+    <string name="friends_join_hint">Įvesk 6 ženklų kodą</string>
+    <string name="friends_join_btn">Prisijungti</string>
+    <string name="friends_my_rooms">Mano kaimai</string>
+    <string name="friends_members">Žaidėjai kaime (%1$d/8)</string>
+    <string name="friends_host_badge">Šeimininkas</string>
+    <string name="friends_you_badge">Tu</string>
+    <string name="friends_send_gift">Dovana</string>
+    <string name="friends_go_solo">Grįžti į savo kaimą</string>
+    <string name="friends_leave_room">Palikti kaimą</string>
+    <string name="friends_delete_room">Uždaryti kaimą</string>
+    <string name="friends_no_friends_yet">Kol kas esi vienas. Nukopijuok kodą ir pakviesk draugą!</string>
+    <string name="friends_error_invalid_code">Įvesk 6 ženklų kodą (raidės A–Z ir skaičiai 2–9).</string>
+    <string name="friends_error_not_found">Tokio kaimo rasti nepavyko.</string>
+    <string name="friends_error_full">Šiame kaime jau pilna žaidėjų (8/8).</string>
+    <string name="friends_gift_sent">Dovanėlė išsiųsta draugui %1$s!</string>
+    <string name="friends_incoming_gift">%1$s atsiuntė tau dovanėlę!</string>
+    <string name="friends_claim_gift">Atsiimti +%1$d ★</string>
+    <string name="friends_default_room_name">Žiemos pasaka</string>
+    <string name="friends_gift_wish">Linksmų ir jaukių Kalėdų!</string>
+    <string name="friends_joined_toast">Prisijungei prie kaimo „%1$s“!</string>
+    <string name="friends_created_toast">Sukurtas kaimas! Kodas: %1$s</string>
+
+    <!-- Emotes -->
+    <string name="emote_wave">Mojuoti 👋</string>
+    <string name="emote_jump">Džiaugtis 🎉</string>
+    <string name="emote_hello">Labas! ❄️</string>
+    <string name="emote_merry">Linksmų Kalėdų! 🎄</string>
+    <string name="emote_nice">Graži apranga! ✨</string>
+    <string name="emote_heart">Šilta! ❤️</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Mano profilis</string>
+    <string name="profile_name_label">Tavo vardas kaime</string>
+    <string name="profile_stats_stars">Žvaigždutės</string>
+    <string name="profile_stats_decor">Žaisliukai</string>
+    <string name="profile_stats_gifts">Dovanos</string>
+    <string name="profile_stats_bakery">Kepyklėlė</string>
+    <string name="profile_stats_snowball">Gniūžtės</string>
+    <string name="profile_sign_out">Atsijungti</string>
+    <string name="profile_name_saved">Vardas atnaujintas!</string>
+    <string name="profile_default_name">Keliautojas</string>
+
+    <!-- Toast / Hints -->
+    <string name="hint_walk_around">Naudok vairasvirtę kairėje ir brauk ekraną, kad apsidairytum</string>
+    <string name="error_save_failed">Nepavyko išsaugoti pakeitimų.</string>
+</resources>

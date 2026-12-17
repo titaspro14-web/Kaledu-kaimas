@@ -1,0 +1,357 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() == 6 && code.matches('^[A-Z2-9]{6}$');
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidInt(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidNum(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidTreeTheme(theme) {
+      return theme is string && theme in ['classic', 'icy', 'golden'];
+    }
+
+    function isValidOutfit(o) {
+      return o is map &&
+        o.keys().hasAll([
+          'skin', 'hairStyle', 'hairColor', 'hat',
+          'topStyle', 'topColor', 'bottomStyle', 'bottomColor',
+          'scarf', 'boots', 'accessory'
+        ]) &&
+        o.keys().hasOnly([
+          'skin', 'hairStyle', 'hairColor', 'hat',
+          'topStyle', 'topColor', 'bottomStyle', 'bottomColor',
+          'scarf', 'boots', 'accessory'
+        ]) &&
+        isValidStr(o.skin, 1, 32) &&
+        isValidStr(o.hairStyle, 1, 32) &&
+        isValidStr(o.hairColor, 1, 32) &&
+        isValidStr(o.hat, 1, 32) &&
+        isValidStr(o.topStyle, 1, 32) &&
+        isValidStr(o.topColor, 1, 32) &&
+        isValidStr(o.bottomStyle, 1, 32) &&
+        isValidStr(o.bottomColor, 1, 32) &&
+        isValidStr(o.scarf, 1, 32) &&
+        isValidStr(o.boots, 1, 32) &&
+        isValidStr(o.accessory, 1, 32);
+    }
+
+    function isVillageMember(roomCode) {
+      return exists(/databases/$(database)/documents/villages/$(roomCode)) &&
+        request.auth.uid in get(/databases/$(database)/documents/villages/$(roomCode)).data.memberUids;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return isValidId(data.userId) &&
+        isValidStr(data.displayName, 1, 24) &&
+        isValidInt(data.stars, 0, 1000000) &&
+        isValidInt(data.treeLevel, 0, 24) &&
+        isValidTreeTheme(data.treeTheme) &&
+        isValidInt(data.decorationsPlaced, 0, 10000) &&
+        isValidInt(data.giftsCollected, 0, 100000) &&
+        isValidInt(data.bestSnowballScore, 0, 10000) &&
+        isValidInt(data.bakeryOrdersDone, 0, 100000) &&
+        isValidInt(data.snowmanStage, 0, 4) &&
+        isValidStr(data.snowmanHat, 1, 32) &&
+        isValidStr(data.snowmanScarf, 1, 32) &&
+        isValidOutfit(data.outfit) &&
+        data.unlockedItems is list &&
+        data.unlockedItems.size() <= 100 &&
+        (data.unlockedItems.size() == 0 || data.unlockedItems[0] is string) &&
+        (data.activeRoomCode == '' || isValidRoomCode(data.activeRoomCode)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVillageRoom(data) {
+      return isValidRoomCode(data.roomCode) &&
+        isValidStr(data.name, 1, 32) &&
+        isValidId(data.hostId) &&
+        data.memberUids is list &&
+        data.memberUids.size() >= 1 &&
+        data.memberUids.size() <= 8 &&
+        data.memberUids[0] is string &&
+        isValidInt(data.treeLevel, 0, 24) &&
+        isValidTreeTheme(data.treeTheme) &&
+        isValidInt(data.snowmanStage, 0, 4) &&
+        isValidStr(data.snowmanHat, 1, 32) &&
+        isValidStr(data.snowmanScarf, 1, 32) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPlayerPresence(data) {
+      return isValidId(data.userId) &&
+        isValidStr(data.displayName, 1, 24) &&
+        isValidNum(data.posX, -30, 30) &&
+        isValidNum(data.posZ, -30, 30) &&
+        isValidNum(data.yaw, -100, 100) &&
+        isValidOutfit(data.outfit) &&
+        isValidStr(data.emoteText, 0, 40) &&
+        data.emoteKind is string &&
+        data.emoteKind in ['none', 'wave', 'jump', 'chat'] &&
+        isValidInt(data.emoteSeq, 0, 10000000) &&
+        isValidInt(data.throwSeq, 0, 10000000) &&
+        isValidNum(data.throwX, -30, 30) &&
+        isValidNum(data.throwZ, -30, 30) &&
+        isValidNum(data.throwYaw, -100, 100) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVillageGift(data) {
+      return isValidRoomCode(data.roomCode) &&
+        isValidId(data.senderId) &&
+        isValidStr(data.senderName, 1, 24) &&
+        isValidId(data.recipientId) &&
+        data.senderId != data.recipientId &&
+        isValidStr(data.message, 1, 60) &&
+        isValidInt(data.starsAmount, 5, 50) &&
+        isValidStr(data.boxColor, 1, 20) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // --- 1. Private User Profile ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().keys().hasAll([
+          'userId', 'displayName', 'stars', 'treeLevel', 'treeTheme',
+          'decorationsPlaced', 'giftsCollected', 'bestSnowballScore',
+          'bakeryOrdersDone', 'snowmanStage', 'snowmanHat', 'snowmanScarf',
+          'outfit', 'unlockedItems', 'activeRoomCode', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'stars', 'treeLevel', 'treeTheme',
+          'decorationsPlaced', 'giftsCollected', 'bestSnowballScore',
+          'bakeryOrdersDone', 'snowmanStage', 'snowmanHat', 'snowmanScarf',
+          'outfit', 'unlockedItems', 'activeRoomCode', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().userId == request.auth.uid &&
+        isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        request.auth.uid == userId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Action: Update display name
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']) ||
+          // Action: Update wardrobe & unlock cosmetics
+          incoming().diff(existing()).affectedKeys().hasOnly(['outfit', 'unlockedItems', 'stars', 'updatedAt']) ||
+          // Action: Update solo village & activity progress
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'stars', 'treeLevel', 'treeTheme', 'decorationsPlaced',
+            'giftsCollected', 'bestSnowballScore', 'bakeryOrdersDone',
+            'snowmanStage', 'snowmanHat', 'snowmanScarf', 'updatedAt'
+          ]) ||
+          // Action: Switch active room code
+          incoming().diff(existing()).affectedKeys().hasOnly(['activeRoomCode', 'updatedAt'])
+        );
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // --- 2. Shared Multiplayer Village Rooms ---
+    match /villages/{roomCode} {
+      // Exact 6-char invite-code lookup (contains zero PII); never open list
+      allow get: if isSignedIn() && isValidRoomCode(roomCode);
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberUids;
+
+      allow create: if isSignedIn() &&
+        isValidRoomCode(roomCode) &&
+        incoming().keys().hasAll([
+          'roomCode', 'name', 'hostId', 'memberUids',
+          'treeLevel', 'treeTheme', 'snowmanStage', 'snowmanHat', 'snowmanScarf',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'roomCode', 'name', 'hostId', 'memberUids',
+          'treeLevel', 'treeTheme', 'snowmanStage', 'snowmanHat', 'snowmanScarf',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().roomCode == roomCode &&
+        incoming().hostId == request.auth.uid &&
+        incoming().memberUids == [request.auth.uid] &&
+        isValidVillageRoom(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidRoomCode(roomCode) &&
+        isValidVillageRoom(incoming()) &&
+        incoming().roomCode == existing().roomCode &&
+        incoming().hostId == existing().hostId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Action: Join room (adds only self, up to 8 members)
+          (
+            !(request.auth.uid in existing().memberUids) &&
+            existing().memberUids.size() < 8 &&
+            incoming().memberUids.hasAll(existing().memberUids) &&
+            incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+            request.auth.uid in incoming().memberUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+          ) ||
+          // Action: Leave room (non-host removes only self)
+          (
+            request.auth.uid in existing().memberUids &&
+            request.auth.uid != existing().hostId &&
+            !(request.auth.uid in incoming().memberUids) &&
+            existing().memberUids.hasAll(incoming().memberUids) &&
+            incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+          ) ||
+          // Action: Co-op decorate tree or snowman
+          (
+            request.auth.uid in existing().memberUids &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'treeLevel', 'treeTheme', 'snowmanStage', 'snowmanHat', 'snowmanScarf', 'updatedAt'
+            ])
+          ) ||
+          // Action: Host renames room
+          (
+            request.auth.uid == existing().hostId &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isSignedIn() &&
+        isValidRoomCode(roomCode) &&
+        request.auth.uid == existing().hostId;
+
+      // --- 2a. Live 3D Player Presence (direct get per memberUid, no list) ---
+      match /players/{playerId} {
+        allow get: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(playerId) &&
+          (request.auth.uid == playerId || isVillageMember(roomCode));
+        allow list: if false;
+
+        allow create: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(playerId) &&
+          request.auth.uid == playerId &&
+          incoming().keys().hasAll([
+            'userId', 'displayName', 'posX', 'posZ', 'yaw', 'outfit',
+            'emoteText', 'emoteKind', 'emoteSeq', 'throwSeq',
+            'throwX', 'throwZ', 'throwYaw', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'displayName', 'posX', 'posZ', 'yaw', 'outfit',
+            'emoteText', 'emoteKind', 'emoteSeq', 'throwSeq',
+            'throwX', 'throwZ', 'throwYaw', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().userId == request.auth.uid &&
+          isValidPlayerPresence(incoming()) &&
+          isVillageMember(roomCode);
+
+        allow update: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(playerId) &&
+          isValidPlayerPresence(incoming()) &&
+          request.auth.uid == playerId &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isVillageMember(roomCode) &&
+          (
+            // Action: Move avatar
+            incoming().diff(existing()).affectedKeys().hasOnly(['posX', 'posZ', 'yaw', 'updatedAt']) ||
+            // Action: Update outfit or name
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'outfit', 'updatedAt']) ||
+            // Action: Send emote bubble
+            incoming().diff(existing()).affectedKeys().hasOnly(['emoteText', 'emoteKind', 'emoteSeq', 'updatedAt']) ||
+            // Action: Toss 3D snowball
+            incoming().diff(existing()).affectedKeys().hasOnly(['throwSeq', 'throwX', 'throwZ', 'throwYaw', 'updatedAt']) ||
+            // Action: Re-sync full mutable presence on rejoin
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'posX', 'posZ', 'yaw', 'outfit',
+              'emoteText', 'emoteKind', 'emoteSeq', 'throwSeq',
+              'throwX', 'throwZ', 'throwYaw', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(playerId) &&
+          request.auth.uid == playerId;
+      }
+
+      // --- 2b. Festive Gifts Between Members ---
+      match /gifts/{giftId} {
+        allow get: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(giftId) &&
+          (existing().recipientId == request.auth.uid || existing().senderId == request.auth.uid);
+        allow list: if isSignedIn() && resource.data.recipientId == request.auth.uid;
+
+        allow create: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(giftId) &&
+          incoming().keys().hasAll([
+            'roomCode', 'senderId', 'senderName', 'recipientId',
+            'message', 'starsAmount', 'boxColor', 'createdAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'roomCode', 'senderId', 'senderName', 'recipientId',
+            'message', 'starsAmount', 'boxColor', 'createdAt'
+          ]) &&
+          incoming().roomCode == roomCode &&
+          incoming().senderId == request.auth.uid &&
+          isValidVillageGift(incoming()) &&
+          isVillageMember(roomCode) &&
+          incoming().recipientId in get(/databases/$(database)/documents/villages/$(roomCode)).data.memberUids;
+
+        allow update: if false;
+
+        allow delete: if isSignedIn() &&
+          isValidRoomCode(roomCode) &&
+          isValidId(giftId) &&
+          existing().recipientId == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile, wardrobe, unlocked cosmetic items, and solo Christmas village progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in the village (1-24 chars)."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Festive star currency earned from Christmas activities (0-1000000)."
+        },
+        "treeLevel": {
+          "type": "integer",
+          "description": "Number of ornaments placed on the player's solo Christmas tree (0-24)."
+        },
+        "treeTheme": {
+          "type": "string",
+          "enum": ["classic", "icy", "golden"],
+          "description": "Visual ornament palette for the solo Christmas tree."
+        },
+        "decorationsPlaced": {
+          "type": "integer",
+          "description": "Total ornaments placed across solo and shared trees."
+        },
+        "giftsCollected": {
+          "type": "integer",
+          "description": "Total 3D gift boxes collected around the village."
+        },
+        "bestSnowballScore": {
+          "type": "integer",
+          "description": "Highest score achieved in the snowball toss mini-game."
+        },
+        "bakeryOrdersDone": {
+          "type": "integer",
+          "description": "Total gingerbread and cocoa orders fulfilled."
+        },
+        "snowmanStage": {
+          "type": "integer",
+          "description": "Build progress of the solo 3D snowman (0-4)."
+        },
+        "snowmanHat": {
+          "type": "string",
+          "description": "Hat ID worn by the solo 3D snowman."
+        },
+        "snowmanScarf": {
+          "type": "string",
+          "description": "Scarf ID worn by the solo 3D snowman."
+        },
+        "outfit": {
+          "type": "object",
+          "description": "Map of 11 equipped 3D avatar appearance fields (skin, hairStyle, hairColor, hat, topStyle, topColor, bottomStyle, bottomColor, scarf, boots, accessory)."
+        },
+        "unlockedItems": {
+          "type": "array",
+          "description": "Bounded list (max 100) of unlocked cosmetic item IDs."
+        },
+        "activeRoomCode": {
+          "type": "string",
+          "description": "Currently joined 6-character village room code, or empty string when playing solo."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "stars",
+        "treeLevel",
+        "treeTheme",
+        "decorationsPlaced",
+        "giftsCollected",
+        "bestSnowballScore",
+        "bakeryOrdersDone",
+        "snowmanStage",
+        "snowmanHat",
+        "snowmanScarf",
+        "outfit",
+        "unlockedItems",
+        "activeRoomCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VillageRoom": {
+      "title": "VillageRoom",
+      "description": "Shared multiplayer Christmas village room joined via a 6-character invite code (no PII).",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "6-character uppercase invite code matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Friendly village name (1-32 chars)."
+        },
+        "hostId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the room creator."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list (1-8) of joined member UIDs."
+        },
+        "treeLevel": {
+          "type": "integer",
+          "description": "Shared Christmas tree decoration level (0-24)."
+        },
+        "treeTheme": {
+          "type": "string",
+          "enum": ["classic", "icy", "golden"],
+          "description": "Shared Christmas tree ornament palette."
+        },
+        "snowmanStage": {
+          "type": "integer",
+          "description": "Shared 3D snowman build stage (0-4)."
+        },
+        "snowmanHat": {
+          "type": "string",
+          "description": "Shared 3D snowman hat ID."
+        },
+        "snowmanScarf": {
+          "type": "string",
+          "description": "Shared 3D snowman scarf ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "roomCode",
+        "name",
+        "hostId",
+        "memberUids",
+        "treeLevel",
+        "treeTheme",
+        "snowmanStage",
+        "snowmanHat",
+        "snowmanScarf",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerPresence": {
+      "title": "PlayerPresence",
+      "description": "Live 3D position, facing yaw, outfit, emote bubble, and snowball throw event for a member inside a shared village.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name (1-24 chars)."
+        },
+        "posX": {
+          "type": "number",
+          "description": "World X coordinate (-30 to 30)."
+        },
+        "posZ": {
+          "type": "number",
+          "description": "World Z coordinate (-30 to 30)."
+        },
+        "yaw": {
+          "type": "number",
+          "description": "Facing yaw angle in radians (-100 to 100)."
+        },
+        "outfit": {
+          "type": "object",
+          "description": "Map of 11 equipped 3D avatar appearance fields."
+        },
+        "emoteText": {
+          "type": "string",
+          "description": "Short festive greeting or emoji bubble (0-40 chars)."
+        },
+        "emoteKind": {
+          "type": "string",
+          "enum": ["none", "wave", "jump", "chat"],
+          "description": "Animation style triggered with the emote."
+        },
+        "emoteSeq": {
+          "type": "integer",
+          "description": "Monotonically increasing emote counter."
+        },
+        "throwSeq": {
+          "type": "integer",
+          "description": "Monotonically increasing 3D snowball throw counter."
+        },
+        "throwX": {
+          "type": "number",
+          "description": "Origin X of latest snowball throw."
+        },
+        "throwZ": {
+          "type": "number",
+          "description": "Origin Z of latest snowball throw."
+        },
+        "throwYaw": {
+          "type": "number",
+          "description": "Direction yaw of latest snowball throw."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "posX",
+        "posZ",
+        "yaw",
+        "outfit",
+        "emoteText",
+        "emoteKind",
+        "emoteSeq",
+        "throwSeq",
+        "throwX",
+        "throwZ",
+        "throwYaw",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VillageGift": {
+      "title": "VillageGift",
+      "description": "Festive gift sent from one village member to another.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "6-character room code where the gift was sent."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID of the sender."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Display name of the sender (1-24 chars)."
+        },
+        "recipientId": {
+          "type": "string",
+          "description": "UID of the recipient."
+        },
+        "message": {
+          "type": "string",
+          "description": "Short festive wish (1-60 chars)."
+        },
+        "starsAmount": {
+          "type": "integer",
+          "description": "Star reward enclosed in the gift (5-50)."
+        },
+        "boxColor": {
+          "type": "string",
+          "description": "Gift wrap color ID (1-20 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": [
+        "roomCode",
+        "senderId",
+        "senderName",
+        "recipientId",
+        "message",
+        "starsAmount",
+        "boxColor",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only player profile, outfit, unlocked cosmetics, and solo village progress."
+    },
+    "/villages/{roomCode}": {
+      "schema": { "$ref": "#/entities/VillageRoom" },
+      "description": "Shared multiplayer village room joined by invite code."
+    },
+    "/villages/{roomCode}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerPresence" },
+      "description": "Per-member real-time 3D presence observed via direct document get (no list)."
+    },
+    "/villages/{roomCode}/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/VillageGift" },
+      "description": "Festive gifts addressed to a specific village member."
+    }
+  }
+}
